@@ -8,14 +8,30 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var selectedOne = "チョッパー"
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text(selectedOne)
+            Image(selectedOne)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 200, height: 200)
+          
+
         }
-        .padding()
+        Button("今天的角色？"){
+            
+            if selectedOne == "チョッパー"{
+                selectedOne = "ブルック"
+            } else if selectedOne == "ブルック"{
+                selectedOne = "チョッパー"
+                
+            }
+            
+        }
+        
+        
     }
 }
 
